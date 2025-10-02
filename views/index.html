@@ -1,0 +1,72 @@
+{%- extends 'base.html' -%}
+{%- from "nationalarchives/components/footer/macro.njk" import tnaFooter -%}
+{%- from "nationalarchives/components/header/macro.njk" import tnaHeader -%}
+
+{%- set pageTitle = pageTitle or 'PRONOM' -%}
+{%- set themeAccent = 'blue' -%}
+{%- set htmlAttributes = {
+  'data-tna-cookies-domain': 'd21gi86t6uhf68.cloudfront.net'
+} -%}
+
+{% block headIcons %}
+  <link rel="shortcut icon" sizes="16x16 32x32 48x48" href="/favicon.ico" type="image/x-icon">
+{% endblock %}
+
+{% block head %}
+<meta name="description" content="PRONOM - The National Archives">
+{% endblock %}
+
+{% block stylesheets %}
+  <link rel="stylesheet" href="/all.css" media="screen,print">
+  <link rel="preconnect" href="https://use.typekit.net">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/kaq6qqh.css" media="screen,print">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400..700&family=Roboto+Mono:wght@400..500&display=swap" media="screen,print">
+  <link rel="stylesheet" href="https://www.nationalarchives.gov.uk/enrichment/css/logo-adornments.css" media="screen">
+  <link rel="stylesheet" href="/print.css" media="print">
+  <link rel="stylesheet" href="/ie.css" media="all and (-ms-high-contrast: none), (-ms-high-contrast: active)">
+{% endblock %}
+
+{% block header %}
+  {{ tnaHeader({
+    'logo': {
+      'strapline': 'PRONOM',
+      'href': '/home'
+    },
+    'navigation': [
+      {
+        'text': 'Search',
+        'href': '/search'
+      },
+      {
+        'text': 'View Changes',
+        'href': '/changes'
+      }
+    ]
+  }) | indent(4) }}
+{% endblock %}
+
+{% block beforeContent %}
+  <div class="tna-section tna-background-accent-light">
+    <div class="tna-container">
+      <div class="tna-column tna-column--width-2-3 tna-column--width-5-6-medium tna-column--full-small tna-column--full-tiny">
+        <h2 class="tna-heading-l">PRONOM</h2>
+        <p>The technical registry</p>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block content %}
+  {{ content | safe }}
+{% endblock %}
+
+{% block footer %}
+  {{ tnaFooter({}) | indent(4) }}
+{% endblock %}
+
+{% block bodyEnd %}
+  <script src="/all.js"></script>
+  <script type="module" src="https://www.nationalarchives.gov.uk/enrichment/js/logo-adornments.js" defer></script>
+{% endblock %}

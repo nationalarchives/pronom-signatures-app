@@ -1,0 +1,21 @@
+{%- extends 'index.html' -%}
+
+{%- from "nationalarchives/components/search-field/macro.njk" import tnaSearchField -%}
+
+{%- set pageTitle = 'Search PRONOM' -%}
+
+{% block content %}
+  <div class="tna-container tna-section">
+    <div class="tna-column tna-column--full">
+      <form action="/results" method="get">
+          {{ tnaSearchField({
+            'label': pageTitle,
+            'headingLevel': 1,
+            'headingSize': 'l',
+            'id': 'search',
+            'name': 'q'
+          }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}

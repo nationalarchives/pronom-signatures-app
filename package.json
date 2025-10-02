@@ -1,0 +1,32 @@
+{
+  "name": "pronom-signatures",
+  "version": "1.0.0",
+  "main": "_build/main.js",
+  "build": {
+    "appId": "com.example.pronomsignatures",
+    "productName": "PRONOM Signatures",
+	"files": ["_build/**/*", "views/**/*"],
+    "win": {
+      "target": "portable"
+    }
+  },
+  "scripts": {
+    "start": "electron .",
+    "debug": "electron --inspect=9229 .",
+    "postinstall": "install-app-deps",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "@types/nunjucks": "^3.2.6",
+    "electron": "^29.0.0",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.9.2"
+  },
+  "dependencies": {
+    "@nationalarchives/frontend": "^0.25.1",
+    "axios": "^1.12.2",
+    "isomorphic-git": "^1.33.2",
+    "json-difference": "^1.16.1",
+    "nunjucks": "^3.2.4"
+  }
+}

@@ -1,0 +1,59 @@
+{%- extends 'index.html' -%}
+
+{% from 'nationalarchives/components/textarea/macro.njk' import tnaTextarea %}
+{% from 'nationalarchives/components/button/macro.njk' import tnaButton %}
+
+{% block beforeContent %}{% endblock %}
+
+{% block content %}
+<div class="tna-section">
+    <div class="tna-container">
+        <h1>Changes</h1>
+    </div>
+    <div class="tna-container">
+
+        <table class="tna-table">
+            <caption class="tna-table__caption">
+                Files changed
+            </caption>
+            <thead class="tna-table__head">
+            <tr class="tna-table__row">
+                <th class="tna-table__header">Files changed</th>
+                <th class="tna-table__header">Fields added</th>
+                <th class="tna-table__header">Fields edited</th>
+                <th class="tna-table__header">Fields removed</th>
+            </tr>
+            </thead>
+            <tbody class="tna-table__body">
+            {% for change in data %}
+                <tr class="tna-table__row">
+                    <th class="tna-table__cell">{{ change.puid }}</th>
+                    <td class="tna-table__cell">{{ change.added|safe }}</td>
+                    <td class="tna-table__cell">{{ change.edited|safe }}</td>
+                    <td class="tna-table__cell">{{ change.removed|safe }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="tna-container">
+        <form class="tna-form" action="/commit" method="post">
+            {{ tnaTextarea({
+            label: "Enter a title and description for these changes",
+            headingLevel: 4,
+            headingSize: "m",
+            id: "message",
+            name: "message"
+            }) }}
+            <div class="tna-button-group">
+                {{ tnaButton({
+                'text': "Create Pull Request",
+                'buttonElement': true,
+                'buttonType': "submit"
+                }) }}
+            </div>
+        </form>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{%- extends 'index.html' -%}
+
+{% block content %}
+<div class="tna-container tna-section">
+    <div class="tna-column tna-column--full">
+        {% if data|length == 0 %}
+        <h1 class="tna-heading-xl">No results found</h1>
+        <p>Try widening your search term.</p>
+        {% else %}
+        <h1 class="tna-heading-xl">{{ pageTitle }}</h1>
+        <p>
+            Showing {{ data|length }} result{% if data|length > 1 %}s{% endif %}{% if search_term %} for &quot;{{ search_term }}&quot;{% endif %}.
+        </p>
+        <dl class="tna-dl">
+            {% for key, value in data %}
+            <dt><a href="pronom://localhost/{{ key }}">{{ key }}</a></dt>
+            <dd>{{ value }}</dd>
+            {% endfor %}
+        </dl>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

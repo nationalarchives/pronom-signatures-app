@@ -1,0 +1,17 @@
+{%- extends 'index.html' -%}
+
+{%- set pageTitle = 'PR Success' -%}
+
+{% block content %}
+<div class="tna-panel">
+    <h1 class="tna-heading-xl tna-panel__heading">
+        Pull request created
+    </h1>
+    <div class="tna-panel__content">
+        <p>The pull request has been created.</p><p>Your can view it on <a id="pr-link" href="{{ url }}">GitHub</a>.</p>
+    </div>
+</div>
+{% endblock %}
+{% block bodyEnd %}
+<script src="/success.js"></script>
+{% endblock %}
